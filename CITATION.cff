@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this deterministic BN254 R1CS output-uniqueness auditor, please cite this release."
+title: "Deterministic BN254 R1CS Output-Uniqueness Auditor (zk-r1cs-auditor)"
+authors:
+  - family-names: Hamilton
+    given-names: Christopher
+    email: christopherhamiltonresearch@gmail.com
+date-released: 2026-11-27
+version: "1.0.0"
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"

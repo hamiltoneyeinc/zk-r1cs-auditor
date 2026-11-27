@@ -1,0 +1,132 @@
+{
+  "run": "pilot2-zk-z0",
+  "elapsed_total_s": 2.072,
+  "bugs_caught": 3,
+  "bugs_total": 3,
+  "control_false_positives": 0,
+  "tampered_control_caught": true,
+  "z0_go": true,
+  "results": [
+    {
+      "fixture": "bug1_missing_bit_check.circom",
+      "expected": "UNDERCONSTRAINED",
+      "r1cs_sha256": "289f05980d8b5f82a590a1cffbb060b09ef03d34383766771db1d56ecabbe161",
+      "v1": {
+        "status": "UNDERCONSTRAINED",
+        "solve_s": 0.025,
+        "v1_ok": true,
+        "v1_errors": []
+      },
+      "v2": {
+        "passed": true,
+        "n_wires": 10,
+        "n_pub_out": 8,
+        "n_pub_in": 1,
+        "n_constraints": 1,
+        "differing_outputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "errors": []
+      },
+      "tampered_v2_caught": true,
+      "tampered_v2": {
+        "passed": false,
+        "n_wires": 10,
+        "n_pub_out": 8,
+        "n_pub_in": 1,
+        "n_constraints": 1,
+        "differing_outputs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "errors": [
+          "w2 violates constraint 0"
+        ]
+      }
+    },
+    {
+      "fixture": "bug2_unchecked_iszero_inv.circom",
+      "expected": "UNDERCONSTRAINED",
+      "r1cs_sha256": "b300e469c2885341fb78d8c89214e5cbada905e1fc8d9c8405b877145fd74fa2",
+      "v1": {
+        "status": "UNDERCONSTRAINED",
+        "solve_s": 0.016,
+        "v1_ok": true,
+        "v1_errors": []
+      },
+      "v2": {
+        "passed": true,
+        "n_wires": 4,
+        "n_pub_out": 1,
+        "n_pub_in": 1,
+        "n_constraints": 1,
+        "differing_outputs": [
+          1
+        ],
+        "errors": []
+      }
+    },
+    {
+      "fixture": "bug3_missing_msb_bool.circom",
+      "expected": "UNDERCONSTRAINED",
+      "r1cs_sha256": "3f0128e5f07342d66816517ce27eed67bea6990e66a908d344a587362ffeb150",
+      "v1": {
+        "status": "UNDERCONSTRAINED",
+        "solve_s": 0.021,
+        "v1_ok": true,
+        "v1_errors": []
+      },
+      "v2": {
+        "passed": true,
+        "n_wires": 9,
+        "n_pub_out": 1,
+        "n_pub_in": 2,
+        "n_constraints": 6,
+        "differing_outputs": [
+          1
+        ],
+        "errors": []
+      }
+    },
+    {
+      "fixture": "ctrl1_sound_num2bits8.circom",
+      "expected": "SOUND_UNSAT",
+      "r1cs_sha256": "6474f23b8b31e2a9895531233f909327a2f9f6175701d5086fd569340d51226e",
+      "v1": {
+        "status": "SOUND_UNSAT",
+        "solve_s": 1.698
+      }
+    },
+    {
+      "fixture": "ctrl2_sound_iszero.circom",
+      "expected": "SOUND_UNSAT",
+      "r1cs_sha256": "7cd30a900a29e49004308570111f4aba9a0acd674b304e8ece665cc2acce3f05",
+      "v1": {
+        "status": "SOUND_UNSAT",
+        "solve_s": 0.015
+      }
+    },
+    {
+      "fixture": "ctrl3_sound_mux1_4bit.circom",
+      "expected": "SOUND_UNSAT",
+      "r1cs_sha256": "056ab1e350a25f969367487f39558a0b9d31e0a26c8f30b68c4daa62daa3ff6d",
+      "v1": {
+        "status": "SOUND_UNSAT",
+        "solve_s": 0.012
+      }
+    }
+  ]
+}

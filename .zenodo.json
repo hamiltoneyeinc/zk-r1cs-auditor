@@ -1,0 +1,19 @@
+{
+  "title": "Deterministic BN254 R1CS Output-Uniqueness Auditor (zk-r1cs-auditor)",
+  "upload_type": "software",
+  "description": "Deterministic QF_NIA SMT output-uniqueness auditor for BN254 Circom R1CS circuits paired with an independently authored blind witness-pair verifier and 6-fixture synthetic regression suite.",
+  "creators": [
+    {
+      "name": "Hamilton, Christopher",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "zero-knowledge",
+    "R1CS",
+    "Circom",
+    "SMT",
+    "formal verification"
+  ]
+}
