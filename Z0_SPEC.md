@@ -4,12 +4,12 @@
 Build and dual-verify an offline, bounded, exact SMT/SAT constraint-completeness auditor for Circom R1CS circuits that proves whether an under-constrained witness pair `(w1, w2)` exists with identical public inputs (`pub(w1) == pub(w2)`) and differing outputs (`out(w1) != out(w2)`), OR certifies completeness (UNSAT) for small bit-width arithmetic/Boolean/bit-decomposition gadgets.
 
 ## Truth & Verification Contract
-- **V1 & Independent Blind V2:** Independently parse Circom's `.r1cs` binary (iden3 R1CS v1 format) + `.sym` symbol table, check exact R1CS field equations `(A·w) * (B·w) ≡ (C·w) (mod p)` over BN254 scalar field `p = 21888242871839275222246405745257275088548364400416034343698204186575808495617`, and verify any reported witness pair `(w1, w2)`:
+- **V1 & Independent Blind V2:** Independently parse Circom's `.r1cs` binary (iden3 R1CS v1 format; optional `.sym` symbol table for wire-name cross-checking), check exact R1CS field equations `(A·w) * (B·w) ≡ (C·w) (mod p)` over BN254 scalar field `p = 21888242871839275222246405745257275088548364400416034343698204186575808495617`, and verify any reported witness pair `(w1, w2)`:
   1. `w1[0] == 1` and `w2[0] == 1`
   2. Every constraint `i` holds strictly `mod p` for both `w1` and `w2`
   3. All public input signals match (`w1[s] == w2[s]` for all public inputs)
   4. At least one output signal differs (`w1[o] != w2[o]` for some output `o`)
-- **Zero-False-Positive Sound Controls (Z0):** Sound circuits MUST return `NO_COUNTEREXAMPLE` (proven UNSAT by SMT/SAT solver).
+- **Zero-False-Positive Sound Controls (Z0):** Sound circuits MUST return `SOUND_UNSAT` (proven UNSAT by SMT/SAT solver; no differing-output witness pair exists).
 
 ## Z0 Synthetic Fixture Suite (`z0_fixtures/`)
 1. `bug1_missing_bit_check.circom` (**UNDER-CONSTRAINED**): 8-bit `Num2Bits` using `<--` witness hint and linear sum constraint `lc === in`, deliberately omitting the quadratic booleanity constraint `out[i] * (out[i] - 1) === 0`. Allows non-binary `out[i]` satisfying the same public input `in`.
