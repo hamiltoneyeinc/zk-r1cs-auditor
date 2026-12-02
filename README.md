@@ -1,6 +1,6 @@
 # Deterministic BN254 R1CS Output-Uniqueness Auditor (`zk-r1cs-auditor`)
 
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24596223-blue.svg)](https://doi.org/10.5281/zenodo.24596223)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24596222-blue.svg)](https://doi.org/10.5281/zenodo.24596222)
 
 Deterministic SMT-based **output-uniqueness** (constraint-completeness) auditor for binary iden3 R1CS v1 circuits over the BN254 scalar field, paired with an independently authored blind R1CS witness-pair verifier and synthetic regression suite.
 
@@ -31,7 +31,7 @@ python3 verify_z0_only.py
 ```
 
 ## Full From-Scratch Compilation, SMT Solving & Blind Verification (Python `3.10+`)
-Requires [`circom` 2.x](https://docs.circom.io/getting-started/installation/) and [`z3`](https://github.com/Z3Prover/z3) on `PATH` (or via `--circom` / `--z3`). Fails closed unless all `3/3` planted bugs are caught & verified by blind `V2`, all `3/3` sound controls return `SOUND_UNSAT`, `0` compile/solve errors occur, and the corrupted-witness tamper is rejected:
+Requires [`circom` 2.x](https://github.com/iden3/circom) and [`z3`](https://github.com/Z3Prover/z3) on `PATH` (or via `--circom` / `--z3`). Fails closed unless all `3/3` planted bugs are caught & verified by blind `V2`, all `3/3` sound controls return `SOUND_UNSAT`, `0` compile/solve errors occur, and the corrupted-witness tamper is rejected:
 
 ```bash
 python3 run_pilot2_z0.py
@@ -40,7 +40,7 @@ python3 run_pilot2_z0.py --circom /path/to/circom --z3 /path/to/z3 --out /tmp/z0
 ```
 
 ## Archive, Methodology & Licenses
-- Permanent Zenodo archive: [`10.5281/zenodo.24596223`](https://doi.org/10.5281/zenodo.24596223).
+- Permanent Zenodo archive: [`10.5281/zenodo.24596222`](https://doi.org/10.5281/zenodo.24596222).
 - Methodology: Auditor and blind verifier were authored independently from `Z0_SPEC.md` in a verifier-gated multi-model workflow (not peer-reviewed); every reported counterexample is validated by the blind verifier.
 - Code and synthetic fixtures: **MIT License** (`LICENSE`).
 - Specification and archived report data: **CC-BY-4.0** (`LICENSE-DATA`).

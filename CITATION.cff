@@ -9,9 +9,9 @@ authors:
     affiliation: "Independent Researcher"
 date-released: 2026-11-27
 version: "1.0.1"
-doi: "10.5281/zenodo.24596223"
+doi: "10.5281/zenodo.24596222"
 repository-code: "https://github.com/hamiltoneyeinc/zk-r1cs-auditor"
-url: "https://doi.org/10.5281/zenodo.24596223"
+url: "https://doi.org/10.5281/zenodo.24596222"
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 abstract: "Deterministic QF_NIA SMT output-uniqueness auditor for binary iden3 BN254 R1CS circuits paired with an independently authored blind witness-pair verifier and 6-fixture synthetic regression suite."
